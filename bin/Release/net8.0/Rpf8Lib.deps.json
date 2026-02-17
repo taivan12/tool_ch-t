@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "Rpf8Lib/1.0.0": {
+        "runtime": {
+          "Rpf8Lib.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Rpf8Lib/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

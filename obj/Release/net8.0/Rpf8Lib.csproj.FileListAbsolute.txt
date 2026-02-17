@@ -1,0 +1,22 @@
+C:\Users\ADMIN\Desktop\red dead 2\tool_chinh_thuc\tool_fix\src\Rpf8Lib\bin\Release\net8.0\Rpf8Lib.deps.json
+C:\Users\ADMIN\Desktop\red dead 2\tool_chinh_thuc\tool_fix\src\Rpf8Lib\bin\Release\net8.0\Rpf8Lib.dll
+C:\Users\ADMIN\Desktop\red dead 2\tool_chinh_thuc\tool_fix\src\Rpf8Lib\bin\Release\net8.0\Rpf8Lib.pdb
+C:\Users\ADMIN\Desktop\red dead 2\tool_chinh_thuc\tool_fix\src\Rpf8Lib\obj\Release\net8.0\Rpf8Lib.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ADMIN\Desktop\red dead 2\tool_chinh_thuc\tool_fix\src\Rpf8Lib\obj\Release\net8.0\Rpf8Lib.AssemblyInfoInputs.cache
+C:\Users\ADMIN\Desktop\red dead 2\tool_chinh_thuc\tool_fix\src\Rpf8Lib\obj\Release\net8.0\Rpf8Lib.AssemblyInfo.cs
+C:\Users\ADMIN\Desktop\red dead 2\tool_chinh_thuc\tool_fix\src\Rpf8Lib\obj\Release\net8.0\Rpf8Lib.csproj.CoreCompileInputs.cache
+C:\Users\ADMIN\Desktop\red dead 2\tool_chinh_thuc\tool_fix\src\Rpf8Lib\obj\Release\net8.0\Rpf8Lib.dll
+C:\Users\ADMIN\Desktop\red dead 2\tool_chinh_thuc\tool_fix\src\Rpf8Lib\obj\Release\net8.0\refint\Rpf8Lib.dll
+C:\Users\ADMIN\Desktop\red dead 2\tool_chinh_thuc\tool_fix\src\Rpf8Lib\obj\Release\net8.0\Rpf8Lib.pdb
+C:\Users\ADMIN\Desktop\red dead 2\tool_chinh_thuc\tool_fix\src\Rpf8Lib\obj\Release\net8.0\ref\Rpf8Lib.dll
+Z:\tool_fix_moinhat\src\Rpf8Lib\bin\Release\net8.0\Rpf8Lib.deps.json
+Z:\tool_fix_moinhat\src\Rpf8Lib\bin\Release\net8.0\Rpf8Lib.dll
+Z:\tool_fix_moinhat\src\Rpf8Lib\bin\Release\net8.0\Rpf8Lib.pdb
+Z:\tool_fix_moinhat\src\Rpf8Lib\obj\Release\net8.0\Rpf8Lib.GeneratedMSBuildEditorConfig.editorconfig
+Z:\tool_fix_moinhat\src\Rpf8Lib\obj\Release\net8.0\Rpf8Lib.AssemblyInfoInputs.cache
+Z:\tool_fix_moinhat\src\Rpf8Lib\obj\Release\net8.0\Rpf8Lib.AssemblyInfo.cs
+Z:\tool_fix_moinhat\src\Rpf8Lib\obj\Release\net8.0\Rpf8Lib.csproj.CoreCompileInputs.cache
+Z:\tool_fix_moinhat\src\Rpf8Lib\obj\Release\net8.0\Rpf8Lib.dll
+Z:\tool_fix_moinhat\src\Rpf8Lib\obj\Release\net8.0\refint\Rpf8Lib.dll
+Z:\tool_fix_moinhat\src\Rpf8Lib\obj\Release\net8.0\Rpf8Lib.pdb
+Z:\tool_fix_moinhat\src\Rpf8Lib\obj\Release\net8.0\ref\Rpf8Lib.dll

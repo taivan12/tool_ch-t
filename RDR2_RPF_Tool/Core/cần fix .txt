@@ -1,0 +1,121 @@
+// [FINAL FIX] Hàm ImportFile V2: Sửa lỗi ghi thừa bảng tên ở cuối file
+public void ImportFile(string EntryKey, byte[] FileBytes)
+{
+    Console.WriteLine("Importing Entry key: " + EntryKey);
+    
+    if (!this.Entries.ContainsKey(EntryKey)) return;
+
+    RPF8.Entry entry = this.Entries[EntryKey];
+
+    if (entry.IsResource)
+    {
+        RSC8.ReadRsc8(FileBytes);
+    }
+
+    int OriginalSize = FileBytes.Length;
+    byte[] DataToWrite = FileBytes;
+    
+    // Nén dữ liệu
+    Compressorid compressorid = this.CompressFile(ref DataToWrite, entry);
+    int NewDataSize = DataToWrite.Length;
+
+    int OldOnDiskSize = entry.GetOnDiskSize();
+    long OldOffset = entry.GetOffset();
+    
+    bool CanReplaceInPlace = NewDataSize <= OldOnDiskSize;
+
+    if (CanReplaceInPlace)
+    {
+        // --- TRƯỜNG HỢP 1: GHI ĐÈ TẠI CHỖ ---
+        Console.WriteLine($"[Mode] Replace In-Place at offset {OldOffset} (NewSize: {NewDataSize} <= OldSize: {OldOnDiskSize})");
+        
+        this.Rpf8StreamFile.Seek(OldOffset, SeekOrigin.Begin);
+        this.Rpf8StreamFile.SetBytes(DataToWrite, true, -1);
+        
+        // Xóa phần thừa bằng 00
+        int leftover = OldOnDiskSize - NewDataSize;
+        if (leftover > 0)
+        {
+            byte[] zeros = new byte[leftover];
+            this.Rpf8StreamFile.Write(zeros, 0, leftover);
+        }
+        
+        // [FIX QUAN TRỌNG]: Không ghi lại bảng Names ở cuối vì nó chưa bị xóa hay thay đổi vị trí.
+        // Chỉ cập nhật Header để lưu thông tin về compression/size mới.
+        
+        if (!entry.IsResource)
+        {
+            entry.SetEncryptionConfig(0);
+            entry.SetEncryptionKeyId(byte.MaxValue);
+            entry.SetCompressorId(compressorid);
+            entry.SetOrignalSize(OriginalSize);
+        }
+        else
+        {
+            RSC8.RSC8Info Header = RSC8.ReadRsc8(FileBytes);
+            entry.SetEncryptionConfig(Header.GetEncryptionConfig());
+            entry.SetEncryptionKeyId(Header.GetEncryptionKeyId());
+            entry.SetCompressorId(Header.GetCompressorId());
+            entry.Val3 = Header.Val2;
+        }
+
+        this.Entries[EntryKey] = entry;
+        this.UpdateHeader(this.Rpf8StreamFile);
+        
+        // Cập nhật RPFC con (nếu có)
+        if (EntryKey.EndsWith(".rpf", StringComparison.OrdinalIgnoreCase))
+        {
+            this.RPFCFile.UpdateRpfBlock(RPFHelper.FileHash(EntryKey, this.header.PlatformId), 
+                DataToWrite.ToList<byte>().GetRange(0, 272 + 24 * BitConverter.ToInt32(DataToWrite, 4)).ToArray());
+        }
+        
+        // KẾT THÚC SỚM - Không chạy xuống phần ghi Names bên dưới
+        return; 
+    }
+
+    // --- TRƯỜNG HỢP 2: CHÈN XUỐNG CUỐI (APPEND) ---
+    // Chỉ chạy vào đây nếu file mới lớn hơn file cũ
+    Console.WriteLine($"[Mode] Append to End (NewSize: {NewDataSize} > OldSize: {OldOnDiskSize})");
+
+    // Xóa bảng tên cũ
+    this.Rpf8StreamFile.SetSize(this.Rpf8StreamFile.GetSize() - (long)this.header.NamesLength);
+    this.Rpf8StreamFile.Seek(this.Rpf8StreamFile.GetSize(), SeekOrigin.Begin);
+    
+    this.Rpf8StreamFile.SetPadding(2048, 0);
+    
+    entry.SetOffset(this.Rpf8StreamFile.GetSize());
+    this.Rpf8StreamFile.SetBytes(DataToWrite, true, -1);
+    
+    int padding = this.Rpf8StreamFile.SetPadding(2048, 0);
+    entry.SetOnDiskSize(DataToWrite.Length + padding);
+
+    // Cập nhật Metadata
+    if (!entry.IsResource)
+    {
+        entry.SetEncryptionConfig(0);
+        entry.SetEncryptionKeyId(byte.MaxValue);
+        entry.SetCompressorId(compressorid);
+        entry.SetOrignalSize(OriginalSize);
+    }
+    else
+    {
+        RSC8.RSC8Info Header = RSC8.ReadRsc8(FileBytes);
+        entry.SetEncryptionConfig(Header.GetEncryptionConfig());
+        entry.SetEncryptionKeyId(Header.GetEncryptionKeyId());
+        entry.SetCompressorId(Header.GetCompressorId());
+        entry.Val3 = Header.Val2;
+    }
+
+    this.Entries[EntryKey] = entry;
+    this.UpdateHeader(this.Rpf8StreamFile);
+    
+    // Ghi lại bảng Names vào vị trí mới ở cuối cùng
+    this.Rpf8StreamFile.Seek(this.Rpf8StreamFile.GetSize(), SeekOrigin.Begin);
+    this.Rpf8StreamFile.SetBytes(this.Names, true, -1);
+
+    if (EntryKey.EndsWith(".rpf", StringComparison.OrdinalIgnoreCase))
+    {
+        this.RPFCFile.UpdateRpfBlock(RPFHelper.FileHash(EntryKey, this.header.PlatformId), 
+            DataToWrite.ToList<byte>().GetRange(0, 272 + 24 * BitConverter.ToInt32(DataToWrite, 4)).ToArray());
+    }
+}
